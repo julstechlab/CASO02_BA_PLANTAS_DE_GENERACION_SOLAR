@@ -57,3 +57,13 @@ Los datos provienen de mediciones en intervalos de 15 minutos, incluyendo genera
 3. Curva de generación diaria ---> Identificar patrones operativos
 4. Respuesta a irradiación ------> Sensibilidad productiva climática
 5. Comparativa entre plantas ----> Benchmark de rendimiento
+
+---
+## Librerías y tecnologías usadas en el proyecto
+
+- Jupyter Notebook
+- Python
+- Numpy
+- Pandas
+- Matplotlib
+- Seaborn
