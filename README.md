@@ -1,69 +1,79 @@
-# 📊 Business Analytics Case — Optimización de Rendimiento en Plantas Solares Fotovoltaicas
+## ☀️ Análisis de Plantas de Generación Solar — Business Analytics Project
 
-En este proyecto desarrollé un caso completo de Business Analytics aplicado al sector energético, donde analicé la generación eléctrica de dos plantas solares con datos de producción y condiciones climáticas.
+Este proyecto consiste en el análisis del rendimiento operativo de dos plantas solares fotovoltaicas, utilizando datos de generación eléctrica y condiciones climáticas registrados en intervalos de 15 minutos.
 
-El objetivo es evaluar la eficiencia operativa, detectar variaciones en el rendimiento y encontrar oportunidades de mejora basadas en datos.
+El objetivo fue evaluar la eficiencia energética, detectar anomalías en la producción y extraer insights que permitan optimizar el rendimiento de las plantas mediante un enfoque analítico basado en datos.
+
+El flujo completo incluye la construcción de un datamart, limpieza, transformación, análisis exploratorio y extracción de insights accionables para toma de decisiones.
+
+---
+
+## 🎯Objetivo del Proyecto
+
+Responder a la pregunta central:
+
+¿Qué factores influyen en la generación energética de las plantas solares y cómo mejorar su rendimiento operativo?
 
 ---
 
-## 🎯 Objetivo del Proyecto
+## 📑 Datos Utilizados
 
-> **¿Qué factores influyen en la producción energética de las plantas solares y cómo optimizar su rendimiento?**
+- |---------- Dataset / Archivo ----------| ---------- Tipo de Información ----------    | ---------- Descripción ----------|
 
-Para ello construí un pipeline analítico completo que integra datos crudos, evalúa la calidad, genera un datamart analítico y permite extraer insights accionables.
+- Plant_1_Generation_Data.csv -------> Potencia DC/AC, yield diario e histórico -------> Base de generación Planta 1
+- Plant_1_Weather_Sensor_Data.csv -----> Temperatura ambiente, módulo e irradiación -----> Condiciones climáticas Planta 1
+- Plant_1_Weather_Sensor_Data.csv -----> Temperatura ambiente, módulo e irradiación ------> Condiciones climáticas Planta 1
+- Plant_2_Weather_Sensor_Data.csv -----> Temperatura ambiente, módulo e irradiación ------> Condiciones climáticas Planta 2
 
-## 📂 Datos Utilizados
+--- 
 
-Los datos provienen de mediciones en intervalos de 15 minutos, incluyendo generación eléctrica y clima para dos plantas diferentes.
-- Plant_1_Generation_Data.csv
-- Plant_1_Weather_Sensor_Data.csv
-- Plant_2_Generation_Data.csv
-- Plant_2_Weather_Sensor_Data.csv
+## 🧩 Metodología
 
-## 🔄 Flujo del Proyecto / Metodología
-
-**01 — Diseño del proyecto**
-
-	- Contexto del negocio solar
-	- Preguntas clave del análisis
-	- Variables relevantes y KPIs
-
-**02 — Calidad de datos & Datamart analítico**
-
-	- Carga y exploración de datasets
-	- Revisión de valores faltantes, duplicados, formatos
-	- Unión de generación + clima
-	- Creación del Datamart base
-
-**03 — Transformación de datos**
-
-	- Conversión temporal datetime → hora, día, mes
-	- Cálculo de eficiencia energética = AC/DC
-	- Agregaciones diarias y horarias
-	- Indicadores booleanos para alertas y anomalías
-
-**04 — Análisis & generación de insights**
-
-	- Comparación entre plantas
-	- Comportamiento según irradiación y temperatura
-	- Producción por día, hora y condiciones ambientales
-	- Búsqueda de irregularidades y oportunidades
+Pipeline aplicado de forma end-to-end:
+	
+1. Data Understanding
+   - Revisión del contexto energético y variables disponibles.
+2. Limpieza y tratamiento de datos
+   - Identificación y corrección de nulos, duplicados y formatos.
+3. Construcción del Datamart
+   - Integración generación + clima para análisis centralizado.
+4. Feature Engineering
+   - Cálculo de eficiencia energética (AC/DC)
+   - Variables temporales (hora/día)
+   - Señales de alerta por anomalías
+5. Análisis Exploratorio(EDA)
+    - Relaciones climáticas–energéticas, curvas horarias, comparativas entre plantas.
+6. Insights accionables
+    - Hallazgos aplicables en operación y mantenimiento.
 
 ---
-# 🔥 KPIs Principales
-   ###    KPI ------------------------- PROPÓSITO
-1. Eficiencia AC/DC --------------> Medir conversión energética real
-2. Yield diario (kWh) -----------> Producción eléctrica acumulada
-3. Curva de generación diaria ---> Identificar patrones operativos
-4. Respuesta a irradiación ------> Sensibilidad productiva climática
-5. Comparativa entre plantas ----> Benchmark de rendimiento
+
+## 🔎 KPIs del Negocio
+
+- Eficiencia energética (AC/DC)
+- Yield diario (kWh)
+- Generación por hora del día
+- Variación por irradiación
+- Comparativa Planta 1 vs Planta 2
+- Alertas de rendimiento por desviación
 
 ---
-## Librerías y tecnologías usadas en el proyecto
 
-- Jupyter Notebook
+## 📸 Insights hallados
+
+Ver el notebook de Análisis e Insights para un obtener todos los detalles de los insights encontrados. Algunos a mencionar son:
+
+- Existen graves problemas de calidad de datos. Se debería revisar en qué parte de la cadena se generan estos problemas, incluyendo los medidores de las plantas.
+- El hecho de que la generación en DC sea unas 10 veces superior en la planta 1 que en la 2, sumado al hecho de que la eficiencia en la planta 1 esté sobre el 10% nos lleva a pensar que el dato de generación de DC en la planta 1 puede estar artificialmente escalado por algún motivo.
+- Aunque la temperatura ambiente es superior en la planta 2 y sus módulos se calientan más que los de la planta 1 esto no parece tener un impacto significativo
+
+--- 
+
+## 🛠️ Herramientas usadas
+
 - Python
-- Numpy
 - Pandas
+- NumPy
 - Matplotlib
 - Seaborn
+- Jupyter Notebook
