@@ -57,13 +57,3 @@ Los datos provienen de mediciones en intervalos de 15 minutos, incluyendo genera
 3. Curva de generación diaria ---> Identificar patrones operativos
 4. Respuesta a irradiación ------> Sensibilidad productiva climática
 5. Comparativa entre plantas ----> Benchmark de rendimiento
-
----
-## 📂 Estructura del proyecto
-
-```bash
-├── 01_Diseño del proyecto.ipynb
-├── 02_Calidad de datos y creacion datamart analitico.ipynb
-├── 03_Transformacion de datos.ipynb
-├── 04_Analisis e Insights.ipynb
-└── README.md
